@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Water Quest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="card">
+        <h1>Water Quest</h1>
+        <p class="sub">Tap clean water cans. Avoid dirty cans.</p>
+
+        <div class="heroIcon" aria-hidden="true">🟨</div>
+
+        <div class="controls">
+          <label class="row">
+            Round length:
+            <select id="roundLength">
+              <option value="30">30 seconds</option>
+              <option value="45">45 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+          </label>
+
+          <button id="startBtn" class="btn primary">Start</button>
+        </div>
+
+        <p class="tiny">Goal: learn + have fun while supporting clean water access.</p>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <header class="topbar">
+        <div class="stat"><span class="label">Score</span> <span id="score">0</span></div>
+        <div class="stat"><span class="label">Streak</span> <span id="streak">0</span></div>
+        <div class="stat"><span class="label">Time</span> <span id="time">30</span>s</div>
+      </header>
+
+      <div class="message" id="message">Tap the cans!</div>
+
+      <div class="grid" id="grid" aria-label="Game grid"></div>
+
+      <footer class="bottombar">
+        <div class="progressWrap">
+          <div class="progressLabel">Milestone</div>
+          <div class="progress">
+            <div id="progressFill" class="progressFill"></div>
+          </div>
+          <div id="milestoneText" class="progressText">0 / 100</div>
+        </div>
+        <button id="quitBtn" class="btn">Quit</button>
+      </footer>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen">
+      <div class="card">
+        <h2>Round Complete</h2>
+        <p class="sub" id="finalLine">You scored 0 points.</p>
+
+        <div class="endStats">
+          <div><span class="label">Final Score</span> <strong id="finalScore">0</strong></div>
+          <div><span class="label">Clean Taps</span> <strong id="cleanTaps">0</strong></div>
+          <div><span class="label">Dirty Taps</span> <strong id="dirtyTaps">0</strong></div>
+        </div>
+
+        <div class="controls">
+          <button id="playAgainBtn" class="btn primary">Play Again</button>
+          <button id="backBtn" class="btn">Back to Start</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+⸻
+
+3) Paste this into styles.css
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f3f7ff;
+  color: #102a43;
+}
+
+.app { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
+
+.screen { display: none; width: min(980px, 100%); }
+.screen.active { display: block; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.08);
+}
+
+h1, h2 { margin: 0 0 10px; }
+.sub { margin: 0 0 16px; color: #486581; }
+.tiny { margin: 16px 0 0; font-size: 12px; color: #829ab1; }
+
+.heroIcon {
+  width: 140px; height: 140px;
+  border-radius: 22px;
+  display: grid; place-items: center;
+  background: #dbeafe;
+  border: 2px dashed #9fb3c8;
+  font-size: 64px;
+  margin: 14px auto;
+}
+
+.controls { display: grid; gap: 10px; margin-top: 10px; }
+.row { display:flex; align-items:center; gap: 10px; color:#334e68; }
+select { padding: 8px 10px; border-radius: 10px; border: 1px solid #bcccdc; }
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #bcccdc;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary {
+  background: #ffd000; /* charity: water vibe */
+  border-color: #d4aa00;
+}
+.btn:hover { filter: brightness(0.98); }
+
+.topbar {
+  display:flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.stat { display:flex; gap: 8px; align-items: baseline; }
+.label { font-size: 12px; color:#627d98; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.message {
+  text-align: center;
+  margin: 10px 0 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #e3f2ff;
+  border: 1px solid #b6d8ff;
+  color: #1f3a5f;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 16px;
+  padding: 14px;
+  min-height: 360px;
+}
+
+.hole {
+  border-radius: 16px;
+  border: 2px dashed #bcccdc;
+  background: #f0f4f8;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 120px;
+  overflow: hidden;
+}
+
+.can {
+  width: 74px; height: 86px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  transform: translateY(140%);
+  transition: transform 140ms ease;
+  user-select: none;
+}
+
+.can.show { transform: translateY(0%); }
+
+.can.clean {
+  background: #ffd000;
+  border: 2px solid #d4aa00;
+}
+.can.dirty {
+  background: #7b8794;
+  border: 2px solid #616e7c;
+  color: #111;
+}
+
+.bottombar{
+  margin-top: 12px;
+  display:flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progressWrap { flex: 1; display:grid; gap:6px; }
+.progress {
+  height: 12px;
+  background: #e6eef7;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #d9e2ec;
+}
+.progressFill {
+  height: 100%;
+  width: 0%;
+  background: #2bb0ff;
+  transition: width 120ms linear;
+}
+.progressText { font-size: 12px; color:#486581; }
+
+.endStats {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.endStats div { display:flex; justify-content: space-between; padding: 10px 12px; border:1px solid #d9e2ec; border-radius: 12px; background:#f8fbff; }
+
+
+⸻
+
+4) Paste this into script.js
+
+// Water Quest - simple whack-a-mole style
+const startScreen = document.getElementById("startScreen");
+const gameScreen  = document.getElementById("gameScreen");
+const endScreen   = document.getElementById("endScreen");
+
+const startBtn = document.getElementById("startBtn");
+const quitBtn  = document.getElementById("quitBtn");
+const playAgainBtn = document.getElementById("playAgainBtn");
+const backBtn  = document.getElementById("backBtn");
+
+const roundLengthSelect = document.getElementById("roundLength");
+
+const gridEl = document.getElementById("grid");
+const scoreEl = document.getElementById("score");
+const streakEl = document.getElementById("streak");
+const timeEl = document.getElementById("time");
+const messageEl = document.getElementById("message");
+
+const progressFill = document.getElementById("progressFill");
+const milestoneText = document.getElementById("milestoneText");
+
+const finalLine = document.getElementById("finalLine");
+const finalScoreEl = document.getElementById("finalScore");
+const cleanTapsEl = document.getElementById("cleanTaps");
+const dirtyTapsEl = document.getElementById("dirtyTaps");
+
+// --- Game settings (easy to tweak)
+const HOLES = 9;
+const SPAWN_MIN_MS = 450;
+const SPAWN_MAX_MS = 900;
+const SHOW_TIME_MIN_MS = 500;
+const SHOW_TIME_MAX_MS = 900;
+
+const CLEAN_POINTS = 10;
+const DIRTY_PENALTY = 15;     // points removed
+const DIRTY_TIME_PENALTY = 2; // seconds removed
+const MILESTONE = 100;        // for the progress bar
+
+let score = 0;
+let streak = 0;
+let timeLeft = 30;
+
+let cleanTaps = 0;
+let dirtyTaps = 0;
+
+let timerInterval = null;
+let spawnTimeout = null;
+let activeIndex = -1;
+let activeType = null; // "clean" or "dirty"
+let running = false;
+
+function showScreen(screen) {
+  [startScreen, gameScreen, endScreen].forEach(s => s.classList.remove("active"));
+  screen.classList.add("active");
+}
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function setMessage(text, type = "info") {
+  messageEl.textContent = text;
+
+  // quick color shift based on type
+  if (type === "good") {
+    messageEl.style.background = "#e7f9ed";
+    messageEl.style.borderColor = "#b7ebc6";
+    messageEl.style.color = "#0f5132";
+  } else if (type === "bad") {
+    messageEl.style.background = "#ffe7e7";
+    messageEl.style.borderColor = "#ffb3b3";
+    messageEl.style.color = "#7a0b0b";
+  } else {
+    messageEl.style.background = "#e3f2ff";
+    messageEl.style.borderColor = "#b6d8ff";
+    messageEl.style.color = "#1f3a5f";
+  }
+}
+
+function updateHUD() {
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  timeEl.textContent = timeLeft;
+
+  const progress = Math.min(100, Math.max(0, (score / MILESTONE) * 100));
+  progressFill.style.width = progress + "%";
+  milestoneText.textContent = `${Math.max(0, score)} / ${MILESTONE}`;
+}
+
+function buildGrid() {
+  gridEl.innerHTML = "";
+  for (let i = 0; i < HOLES; i++) {
+    const hole = document.createElement("div");
+    hole.className = "hole";
+    hole.dataset.index = String(i);
+
+    const can = document.createElement("div");
+    can.className = "can";
+    can.setAttribute("role", "button");
+    can.setAttribute("aria-label", "Tap item");
+
+    can.addEventListener("click", () => handleTap(i));
+
+    hole.appendChild(can);
+    gridEl.appendChild(hole);
+  }
+}
+
+function clearActive() {
+  if (activeIndex === -1) return;
+  const hole = gridEl.querySelector(`.hole[data-index="${activeIndex}"]`);
+  if (!hole) return;
+  const can = hole.querySelector(".can");
+  can.classList.remove("show", "clean", "dirty");
+  can.textContent = "";
+  activeIndex = -1;
+  activeType = null;
+}
+
+function spawn() {
+  if (!running) return;
+
+  // clear previous
+  clearActive();
+
+  // pick a new hole
+  let idx = randInt(0, HOLES - 1);
+
+  // decide type (mostly clean, sometimes dirty)
+  const isDirty = Math.random() < 0.22; // 22% dirty
+  const type = isDirty ? "dirty" : "clean";
+
+  const hole = gridEl.querySelector(`.hole[data-index="${idx}"]`);
+  const can = hole.querySelector(".can");
+
+  can.classList.add(type, "show");
+  can.textContent = type === "clean" ? "🟨" : "⬛";
+
+  activeIndex = idx;
+  activeType = type;
+
+  // auto-hide after a bit (missed)
+  const showTime = randInt(SHOW_TIME_MIN_MS, SHOW_TIME_MAX_MS);
+  setTimeout(() => {
+    if (!running) return;
+    // if still active and not tapped
+    if (activeIndex === idx) {
+      streak = 0;
+      setMessage("Miss!", "bad");
+      updateHUD();
+      clearActive();
+    }
+  }, showTime);
+
+  // schedule next spawn
+  const nextSpawn = randInt(SPAWN_MIN_MS, SPAWN_MAX_MS);
+  spawnTimeout = setTimeout(spawn, nextSpawn);
+}
+
+function handleTap(index) {
+  if (!running) return;
+  if (index !== activeIndex) return; // only tap counts if it matches active hole
+  if (!activeType) return;
+
+  if (activeType === "clean") {
+    score += CLEAN_POINTS;
+    streak += 1;
+    cleanTaps += 1;
+
+    if (score >= MILESTONE && (score - CLEAN_POINTS) < MILESTONE) {
+      setMessage("Milestone hit! Nice work!", "good");
+    } else {
+      setMessage(`+${CLEAN_POINTS} Clean Water!`, "good");
+    }
+  } else {
+    score = Math.max(0, score - DIRTY_PENALTY);
+    timeLeft = Math.max(0, timeLeft - DIRTY_TIME_PENALTY);
+    streak = 0;
+    dirtyTaps += 1;
+    setMessage(`Dirty can! -${DIRTY_PENALTY} and -${DIRTY_TIME_PENALTY}s`, "bad");
+  }
+
+  updateHUD();
+  clearActive();
+}
+
+function startGame() {
+  score = 0;
+  streak = 0;
+  cleanTaps = 0;
+  dirtyTaps = 0;
+
+  timeLeft = Number(roundLengthSelect.value || 30);
+  running = true;
+
+  setMessage("Tap the cans!", "info");
+  updateHUD();
+  showScreen(gameScreen);
+
+  // start timer
+  timerInterval = setInterval(() => {
+    if (!running) return;
+    timeLeft -= 1;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateHUD();
+      endGame();
+      return;
+    }
+    updateHUD();
+  }, 1000);
+
+  // begin spawning
+  spawn();
+}
+
+function endGame() {
+  running = false;
+  clearActive();
+
+  if (timerInterval) clearInterval(timerInterval);
+  if (spawnTimeout) clearTimeout(spawnTimeout);
+
+  finalScoreEl.textContent = score;
+  cleanTapsEl.textContent = cleanTaps;
+  dirtyTapsEl.textContent = dirtyTaps;
+
+  finalLine.textContent =
+    score >= MILESTONE
+      ? `You scored ${score}. You hit the milestone!`
+      : `You scored ${score}. Try again and hit ${MILESTONE}!`;
+
+  showScreen(endScreen);
+}
+
+function quitGame() {
+  if (!running) {
+    showScreen(startScreen);
+    return;
+  }
+  endGame();
+}
+
+startBtn.addEventListener("click", startGame);
+quitBtn.addEventListener("click", quitGame);
+playAgainBtn.addEventListener("click", startGame);
+backBtn.addEventListener("click", () => showScreen(startScreen));
+
+// init
+buildGrid();
+updateHUD();
+showScreen(startScreen);
